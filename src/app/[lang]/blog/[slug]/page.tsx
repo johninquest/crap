@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Breadcrumbs } from "@/components/blog/Breadcrumbs";
 import { KeyTakeaways } from "@/components/blog/KeyTakeaways";
 import { BlogCTA } from "@/components/blog/BlogCTA";
+import { ShareBar } from "@/components/ui/ShareBar";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { BRAND } from "@/lib/config";
 import { buildAlternates, OG_IMAGE } from "@/lib/seo";
@@ -133,16 +134,24 @@ export default async function BlogPostPage({
               {post.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-text-subtle font-medium">
-              <span className="text-text font-semibold">{post.author}</span>
-              <span>•</span>
-              <time dateTime={post.date}>
-                {dict.blog.publishedOn}: {formattedDate}
-              </time>
-              <span>•</span>
-              <span>
-                {post.readingTimeMinutes} {dict.blog.readingTime}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-text-subtle font-medium">
+                <span className="text-text font-semibold">{post.author}</span>
+                <span>•</span>
+                <time dateTime={post.date}>
+                  {dict.blog.publishedOn}: {formattedDate}
+                </time>
+                <span>•</span>
+                <span>
+                  {post.readingTimeMinutes} {dict.blog.readingTime}
+                </span>
+              </div>
+              <ShareBar
+                path={`/${lang}/blog/${post.slug}`}
+                title={post.title}
+                labels={dict.common.share}
+                analytics={{ contentType: "blog", slug: post.slug, lang }}
+              />
             </div>
           </header>
 
@@ -160,13 +169,19 @@ export default async function BlogPostPage({
 
           <BlogCTA checkType={post.ctaCheck} lang={lang} dict={dict} />
 
-          <div className="pt-8 mt-10 border-t border-border flex items-center justify-between">
+          <div className="pt-8 mt-10 border-t border-border flex items-center justify-between gap-4">
             <Link
               href={`/${lang}/blog`}
               className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-2"
             >
               {dict.blog.backToBlog}
             </Link>
+            <ShareBar
+              path={`/${lang}/blog/${post.slug}`}
+              title={post.title}
+              labels={dict.common.share}
+              analytics={{ contentType: "blog", slug: post.slug, lang }}
+            />
           </div>
         </article>
       </main>

@@ -7,6 +7,7 @@ import type { AssessmentResult } from "@/lib/assessment/types";
 import type { Dictionary } from "@/lib/types/dictionary";
 import { RiskBadge } from "@/components/ui/RiskBadge";
 import { Button } from "@/components/ui/Button";
+import { ShareBar } from "@/components/ui/ShareBar";
 import { BRAND } from "@/lib/config";
 import { trackEvent } from "@/lib/analytics";
 
@@ -194,14 +195,20 @@ export function ResultsView({ lang, dict }: ResultsViewProps) {
         </Link>
       </section>
 
-      <section className="text-center space-y-4 pb-8">
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+      <section className="text-center space-y-4 pb-8 no-print">
+        <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
           <Link href={`/${lang}/assessment`}>
             <Button variant="outline">{t.retake}</Button>
           </Link>
           <Button onClick={handleDownloadPDF} variant="primary" disabled={generating}>
             {generating ? "…" : t.print}
           </Button>
+          <ShareBar
+            path={`/${lang}/risk-check`}
+            title={dict.assessment.pageTitle}
+            labels={dict.common.share}
+            analytics={{ contentType: "quiz", slug: "risk-check", lang }}
+          />
         </div>
       </section>
     </div>

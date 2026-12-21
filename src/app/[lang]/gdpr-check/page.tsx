@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, type Locale } from "../dictionaries";
 import { Header } from "@/components/layout/Header";
 import { QuizFlow } from "@/components/quiz/QuizFlow";
+import { ShareBar } from "@/components/ui/ShareBar";
 import { getLocalizedQuiz } from "@/lib/quiz/registry";
 import { BRAND } from "@/lib/config";
 import { buildAlternates, OG_IMAGE } from "@/lib/seo";
@@ -49,11 +50,20 @@ export default async function GdprCheckPage({
     <>
       <Header lang={lang} langSwitch={dict.common.langSwitch} />
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-10">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-text mb-2">
-            {dict.quiz.gdpr.title}
-          </h1>
-          <p className="text-text-muted">{dict.quiz.gdpr.subtitle}</p>
+        <div className="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-text mb-2">
+              {dict.quiz.gdpr.title}
+            </h1>
+            <p className="text-text-muted">{dict.quiz.gdpr.subtitle}</p>
+          </div>
+          <ShareBar
+            path={`/${lang}/gdpr-check`}
+            title={dict.quiz.gdpr.title}
+            labels={dict.common.share}
+            analytics={{ contentType: "quiz", slug: "gdpr-check", lang }}
+            className="shrink-0"
+          />
         </div>
         <QuizFlow lang={lang} localizedQuiz={localizedQuiz} dict={dict} />
       </main>

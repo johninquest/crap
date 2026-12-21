@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/types/dictionary";
 import { Button } from "@/components/ui/Button";
+import { ShareBar } from "@/components/ui/ShareBar";
 import { trackEvent } from "@/lib/analytics";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -95,10 +96,16 @@ export function RulesResultsView({ lang, dict }: RulesResultsViewProps) {
           </div>
           <p className="text-sm text-text-muted leading-relaxed">{t.resultNoMatchBody}</p>
         </section>
-        <div className="flex justify-center pb-8">
+        <div className="flex justify-center items-center gap-3 pb-8 no-print">
           <Link href={`/${lang}/rules-finder`}>
             <Button variant="outline">{t.resultRetake}</Button>
           </Link>
+          <ShareBar
+            path={`/${lang}/rules-finder`}
+            title={t.pageTitle}
+            labels={dict.common.share}
+            analytics={{ contentType: "quiz", slug: "rules-finder", lang }}
+          />
         </div>
       </div>
     );
@@ -144,10 +151,16 @@ export function RulesResultsView({ lang, dict }: RulesResultsViewProps) {
         );
       })}
 
-      <div className="flex justify-center pt-4">
+      <div className="flex justify-center items-center gap-3 pt-4 no-print">
         <Link href={`/${lang}/rules-finder`}>
           <Button variant="ghost">{t.resultRetake}</Button>
         </Link>
+        <ShareBar
+          path={`/${lang}/rules-finder`}
+          title={t.pageTitle}
+          labels={dict.common.share}
+          analytics={{ contentType: "quiz", slug: "rules-finder", lang }}
+        />
       </div>
     </div>
   );

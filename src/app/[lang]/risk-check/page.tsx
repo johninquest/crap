@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, type Locale } from "../dictionaries";
 import { Header } from "@/components/layout/Header";
 import { AssessmentFlow } from "./AssessmentFlow";
+import { ShareBar } from "@/components/ui/ShareBar";
 import { getLocalizedQuestions } from "@/lib/assessment/questions";
 import { BRAND } from "@/lib/config";
 import { buildAlternates, OG_IMAGE } from "@/lib/seo";
@@ -49,11 +50,20 @@ export default async function AssessmentPage({
     <>
       <Header lang={lang} langSwitch={dict.common.langSwitch} />
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-10">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-text mb-2">
-            {dict.assessment.pageTitle}
-          </h1>
-          <p className="text-text-muted">{dict.assessment.pageSubtitle}</p>
+        <div className="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-text mb-2">
+              {dict.assessment.pageTitle}
+            </h1>
+            <p className="text-text-muted">{dict.assessment.pageSubtitle}</p>
+          </div>
+          <ShareBar
+            path={`/${lang}/risk-check`}
+            title={dict.assessment.pageTitle}
+            labels={dict.common.share}
+            analytics={{ contentType: "quiz", slug: "risk-check", lang }}
+            className="shrink-0"
+          />
         </div>
         <AssessmentFlow
           lang={lang}

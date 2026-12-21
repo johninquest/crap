@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, type Locale } from "../dictionaries";
 import { Header } from "@/components/layout/Header";
 import { RulesFinder } from "./RulesFinder";
+import { ShareBar } from "@/components/ui/ShareBar";
 import { BRAND } from "@/lib/config";
 import { buildAlternates, OG_IMAGE } from "@/lib/seo";
 
@@ -47,11 +48,20 @@ export default async function RulesFinderPage({
     <>
       <Header lang={lang} langSwitch={dict.common.langSwitch} />
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-10">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-text mb-2">
-            {dict.rulesFinder.pageTitle}
-          </h1>
-          <p className="text-text-muted">{dict.rulesFinder.pageSubtitle}</p>
+        <div className="mb-8 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-text mb-2">
+              {dict.rulesFinder.pageTitle}
+            </h1>
+            <p className="text-text-muted">{dict.rulesFinder.pageSubtitle}</p>
+          </div>
+          <ShareBar
+            path={`/${lang}/rules-finder`}
+            title={dict.rulesFinder.pageTitle}
+            labels={dict.common.share}
+            analytics={{ contentType: "quiz", slug: "rules-finder", lang }}
+            className="shrink-0"
+          />
         </div>
         <RulesFinder lang={lang} dict={dict} />
       </main>

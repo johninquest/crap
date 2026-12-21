@@ -58,7 +58,7 @@ src/
 │   ├── assessment/                   # QuestionCard, ProgressBar
 │   ├── quiz/                         # QuizFlow, QuizResultsView (generic engine)
 │   ├── layout/                       # Header, LanguageSwitcher, Footer
-│   └── ui/                           # Button, RiskBadge
+│   └── ui/                           # Button, RiskBadge, ShareBar
 ├── dictionaries/
 │   ├── en.json                       # English copy for all checks and blog
 │   └── de.json                       # German translations

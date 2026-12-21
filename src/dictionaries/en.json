@@ -4,7 +4,12 @@
     "riskMedium": "Medium Risk",
     "riskHigh": "High Risk",
     "langSwitch": "DE",
-    "navCta": "Free Risk Check"
+    "navCta": "Free Risk Check",
+    "share": {
+      "copyLink": "Copy link",
+      "copied": "Copied!",
+      "nativeShare": "Share"
+    }
   },
   "header": {},
   "home": {

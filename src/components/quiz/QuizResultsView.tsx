@@ -9,6 +9,7 @@ import type { Dictionary } from "@/lib/types/dictionary";
 import { getQuizDefinition } from "@/lib/quiz/registry";
 import { RiskBadge } from "@/components/ui/RiskBadge";
 import { Button } from "@/components/ui/Button";
+import { ShareBar } from "@/components/ui/ShareBar";
 import { trackEvent } from "@/lib/analytics";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -162,13 +163,19 @@ export function QuizResultsView({ lang, quizId, dict }: QuizResultsViewProps) {
       </section>
 
       {/* ── Actions ─────────────────────────────────────────────────────────── */}
-      <section className="flex flex-col sm:flex-row gap-3 justify-center pb-8 no-print">
+      <section className="flex flex-col sm:flex-row gap-3 justify-center items-center pb-8 no-print">
         <Link href={`/${lang}/${definition.slug}`}>
           <Button variant="outline">{c.retake}</Button>
         </Link>
-            <Button onClick={handleDownloadPDF} variant="primary" disabled={generating}>
+        <Button onClick={handleDownloadPDF} variant="primary" disabled={generating}>
           {generating ? "…" : c.print}
         </Button>
+        <ShareBar
+          path={`/${lang}/${definition.slug}`}
+          title={quizDict.title}
+          labels={dict.common.share}
+          analytics={{ contentType: "quiz", slug: definition.slug, lang }}
+        />
       </section>
     </div>
   );

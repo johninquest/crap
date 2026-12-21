@@ -1,5 +1,7 @@
+const DEFAULT_OPERATOR_NAME = "JohnX Labs";
+
 const LEGAL_CONTACT = {
-  operatorName: (process.env.LEGAL_OPERATOR_NAME ?? "").trim(),
+  operatorName: (process.env.LEGAL_OPERATOR_NAME ?? "").trim() || DEFAULT_OPERATOR_NAME,
   operatorUrl: (process.env.LEGAL_OPERATOR_URL ?? "").trim(),
   addressLine: (process.env.LEGAL_ADDRESS_LINE ?? "").trim(),
   postalCodeCity: (process.env.LEGAL_POSTAL_CODE_CITY ?? "").trim(),
@@ -16,7 +18,6 @@ function warnMissingLegalContactVars() {
   if (hasWarnedMissingLegalContact) return;
 
   const missingVars: string[] = [];
-  if (!LEGAL_CONTACT.operatorName) missingVars.push("LEGAL_OPERATOR_NAME");
   if (!LEGAL_CONTACT.addressLine) missingVars.push("LEGAL_ADDRESS_LINE");
   if (!LEGAL_CONTACT.postalCodeCity) missingVars.push("LEGAL_POSTAL_CODE_CITY");
   if (!LEGAL_CONTACT.country) missingVars.push("LEGAL_COUNTRY");

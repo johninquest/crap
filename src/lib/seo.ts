@@ -1,4 +1,5 @@
-const BASE = "https://cyberchecklist.app";
+export const SITE_URL = "https://cyberchecklist.app";
+const BASE = SITE_URL;
 
 export const OG_IMAGE = [
   { url: "/og-image.png", width: 1200, height: 630, alt: "CyberChecklist" },

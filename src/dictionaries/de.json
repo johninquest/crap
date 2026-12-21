@@ -4,7 +4,12 @@
     "riskMedium": "Mittleres Risiko",
     "riskHigh": "Hohes Risiko",
     "langSwitch": "EN",
-    "navCta": "Kostenloser Risiko-Check"
+    "navCta": "Kostenloser Risiko-Check",
+    "share": {
+      "copyLink": "Link kopieren",
+      "copied": "Kopiert!",
+      "nativeShare": "Teilen"
+    }
   },
   "header": {},
   "home": {

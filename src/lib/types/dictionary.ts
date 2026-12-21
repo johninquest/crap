@@ -91,6 +91,11 @@ export interface Dictionary {
     riskHigh: string;
     langSwitch: string;
     navCta: string;
+    share: {
+      copyLink: string;
+      copied: string;
+      nativeShare: string;
+    };
   };
   header: Record<string, never>;
   footer: {
