@@ -831,5 +831,15 @@
       "home": "Home",
       "blog": "Blog"
     }
+  },
+  "sys": {
+    "metaTitle": "System Info",
+    "metaDesc": "Basic system information for CyberChecklist.",
+    "pageTitle": "System Info",
+    "version": "Version",
+    "nextVersion": "Next.js",
+    "reactVersion": "React",
+    "nodeVersion": "Node.js",
+    "environment": "Environment"
   }
 }

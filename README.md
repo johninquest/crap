@@ -52,7 +52,8 @@ src/
 │       ├── nis2-check/               # NIS2 Cyber Security Check
 │       ├── gdpr-check/               # GDPR Privacy Awareness Check
 │       ├── ai-check/                 # EU AI Act Compliance Check
-│       └── insurance-readiness-check/ # Cyber Insurance Readiness Check
+│       ├── insurance-readiness-check/ # Cyber Insurance Readiness Check
+│       └── sys/                      # System info (version, runtime)
 ├── components/
 │   ├── blog/                         # PostCard, KeyTakeaways, BlogCTA, Breadcrumbs
 │   ├── assessment/                   # QuestionCard, ProgressBar

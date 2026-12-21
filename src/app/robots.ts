@@ -6,6 +6,9 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       disallow: [
+        // System info page is not intended for indexing
+        "/en/sys",
+        "/de/sys",
         "/en/assessment/result",
         "/de/assessment/result",
         "/en/ai-check/result",

@@ -240,4 +240,14 @@ export interface Dictionary {
       blog: string;
     };
   };
+  sys: {
+    metaTitle: string;
+    metaDesc: string;
+    pageTitle: string;
+    version: string;
+    nextVersion: string;
+    reactVersion: string;
+    nodeVersion: string;
+    environment: string;
+  };
 }
