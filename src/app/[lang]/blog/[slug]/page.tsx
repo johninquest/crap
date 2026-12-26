@@ -83,6 +83,8 @@ export default async function BlogPostPage({
     description: post.description,
     datePublished: post.date,
     dateModified: post.lastModified || post.date,
+    // Article bodies in content/blog are currently English-only, regardless
+    // of the URL locale — declare the actual content language.
     inLanguage: "en",
     author: {
       "@type": "Organization",
@@ -124,7 +126,13 @@ export default async function BlogPostPage({
           ]}
         />
 
-        <article>
+        {/* Bodies are English-only for now; mark the language and tell DE visitors. */}
+        <article lang="en">
+          {lang === "de" && (
+            <p lang="de" className="mb-6 text-sm text-text-muted bg-surface-muted border border-border rounded-xl px-4 py-3">
+              {dict.blog.englishOnlyNote}
+            </p>
+          )}
           <header className="mb-8 border-b border-border pb-8">
             <h1 className="text-3xl sm:text-4xl font-extrabold text-text tracking-tight mb-4 leading-tight">
               {post.title}

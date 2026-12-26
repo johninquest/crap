@@ -41,6 +41,7 @@ export interface QuizCommonDict {
   overallTitle: string;
   breakdownTitle: string;
   whatNext: string;
+  previewTitle: string;
   optionYes: string;
   optionPartly: string;
   optionNo: string;
@@ -246,6 +247,7 @@ export interface Dictionary {
     relatedCheckDesc: string;
     relatedCheckBtn: string;
     emptyMessage: string;
+    englishOnlyNote: string;
     breadcrumbs: {
       home: string;
       blog: string;

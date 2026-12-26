@@ -301,6 +301,7 @@
       "overallTitle": "Overall Result",
       "breakdownTitle": "Breakdown by area",
       "whatNext": "What to do next",
+      "previewTitle": "All questions in this check",
       "optionYes": "Yes",
       "optionPartly": "Partly / Needs work",
       "optionNo": "No",
@@ -836,6 +837,7 @@
     "relatedCheckDesc": "Take a 5-minute interactive check to assess your organization's posture against these requirements.",
     "relatedCheckBtn": "Start Free Check →",
     "emptyMessage": "No articles published yet. Please check back soon.",
+    "englishOnlyNote": "Hinweis: Dieser Artikel ist aktuell nur auf Englisch verfügbar.",
     "breadcrumbs": {
       "home": "Home",
       "blog": "Blog"

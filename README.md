@@ -16,6 +16,7 @@ Each check:
 - Produces a scored result with category breakdown and tailored action items
 - Is printable as a self-contained score document (`/[lang]/*/result`)
 - Is statically rendered with full SEO metadata in both languages
+- Exposes all questions in server-rendered HTML (collapsible preview) and schema.org `Quiz` JSON-LD for search engines and AI agents
 - Stores results in `sessionStorage` only — nothing leaves the browser
 
 ## Quick Start
@@ -58,7 +59,7 @@ src/
 │   ├── analytics/                    # Analytics, ConsentBanner, WebVitals, CookiePreferencesLink
 │   ├── blog/                         # PostCard, KeyTakeaways, BlogCTA, Breadcrumbs
 │   ├── assessment/                   # QuestionCard, ProgressBar
-│   ├── quiz/                         # QuizFlow, QuizResultsView (generic engine)
+│   ├── quiz/                         # QuizFlow, QuizPreview, QuizResultsView (generic engine)
 │   ├── layout/                       # Header, LanguageSwitcher, Footer
 │   └── ui/                           # Button, RiskBadge, ShareBar
 ├── dictionaries/

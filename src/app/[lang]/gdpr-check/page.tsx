@@ -7,6 +7,11 @@ import { ShareBar } from "@/components/ui/ShareBar";
 import { getLocalizedQuiz } from "@/lib/quiz/registry";
 import { BRAND } from "@/lib/config";
 import { buildAlternates, OG_IMAGE } from "@/lib/seo";
+import {
+  QuizPreview,
+  QuizStructuredData,
+  toPreviewQuestions,
+} from "@/components/quiz/QuizPreview";
 
 export async function generateStaticParams() {
   return [{ lang: "en" }, { lang: "de" }];
@@ -45,9 +50,17 @@ export default async function GdprCheckPage({
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang as Locale);
   const localizedQuiz = getLocalizedQuiz("gdpr", dict);
+  const previewQuestions = toPreviewQuestions(localizedQuiz.questions);
 
   return (
     <>
+      <QuizStructuredData
+        name={dict.quiz.gdpr.title}
+        description={dict.quiz.gdpr.metaDesc}
+        path="/gdpr-check"
+        lang={lang}
+        questions={previewQuestions}
+      />
       <Header lang={lang} langSwitch={dict.common.langSwitch} />
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-10">
         <div className="mb-8 flex items-start justify-between gap-4">
@@ -66,6 +79,7 @@ export default async function GdprCheckPage({
           />
         </div>
         <QuizFlow lang={lang} localizedQuiz={localizedQuiz} dict={dict} />
+        <QuizPreview title={dict.quiz.common.previewTitle} questions={previewQuestions} />
       </main>
     </>
   );

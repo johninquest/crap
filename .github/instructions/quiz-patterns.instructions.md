@@ -64,6 +64,15 @@ src/app/[lang]/{slug}/
 
 `<QuizFlow quizId="..." dict={dict} />` — handles intro screen + question progression internally. The page just needs to pass a localized quiz ID and dictionary.
 
+## Agent Accessibility (required for every check page)
+
+Because `QuizFlow` only renders questions after a client-side click, each check page must also render:
+
+- `<QuizPreview>` — the full question/option list in server-rendered HTML (collapsible `<details>`)
+- `<QuizStructuredData>` — schema.org `Quiz` JSON-LD with one `Question` per item
+
+Both live in `src/components/quiz/QuizPreview.tsx`; build the shared list with `toPreviewQuestions()`.
+
 ## Risk Levels
 
 Type `RiskLevel = "low" | "medium" | "high"` — from `@/lib/assessment/types`.

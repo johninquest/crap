@@ -301,6 +301,7 @@
       "overallTitle": "Gesamtergebnis",
       "breakdownTitle": "Auswertung nach Bereich",
       "whatNext": "Was als Nächstes tun",
+      "previewTitle": "Alle Fragen in diesem Check",
       "optionYes": "Ja",
       "optionPartly": "Teilweise / Verbesserungsbedarf",
       "optionNo": "Nein",
@@ -836,6 +837,7 @@
     "relatedCheckDesc": "Machen Sie einen kostenlosen 5-Minuten-Check, um die Aufstellung Ihres Unternehmens gegenüber diesen Anforderungen zu prüfen.",
     "relatedCheckBtn": "Kostenlosen Check starten →",
     "emptyMessage": "Noch keine Artikel veröffentlicht. Schauen Sie bald wieder vorbei.",
+    "englishOnlyNote": "Hinweis: Dieser Artikel ist aktuell nur auf Englisch verfügbar.",
     "breadcrumbs": {
       "home": "Startseite",
       "blog": "Blog"

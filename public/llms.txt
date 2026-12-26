@@ -30,15 +30,19 @@
 
 ## Guides & Artikel (Deutsch)
 
-- [Cybersicherheits- & Compliance-Blog](https://cyberchecklist.app/de/blog): Verständliche Leitfäden und Analysen zu EU-Cyberregulierungen, NIS2, DSGVO, KI-Verordnung und Risikomanagement.
-- [Warum kluge Menschen gehackt werden: Gewohnheiten, die uns gefährden](https://cyberchecklist.app/de/blog/personal-cyber-risk-habits): Verhaltensmuster bei persönlicher Sicherheit, Passwortgewohnheiten, Phishing unter Zeitdruck und 3-Schritte-Notfallplan.
-- [Worauf Cyber-Versicherer vor Vertragsabschluss wirklich achten](https://cyberchecklist.app/de/blog/what-cyber-insurers-look-for): Die 5 zentralen Kontrollen der Underwriter (MFA, isolierte Backups, EDR, Patch-Fristen, Vorfallsbereitschaft) und wie KMU Ablehnungen vermeiden.
-- [NIS2-Richtlinie erklärt: Ein pragmatischer Leitfaden für KMU](https://cyberchecklist.app/de/blog/nis2-compliance-guide-smes): Anwendungsbereich, Artikel 21 Maßnahmen, 24-Stunden-Meldefristen und persönliche Geschäftsführerhaftung.
-- [EU-KI-Verordnung für kleine Unternehmen: Was gilt als Hochrisiko?](https://cyberchecklist.app/de/blog/eu-ai-act-overview): Risikoklassen, Hochrisiko-Kriterien, Pflichten für Betreiber und Transparenzanforderungen.
+*Hinweis: Die Artikel sind aktuell nur auf Englisch verfügbar. Die folgenden Links führen zu den englischsprachigen Artikeln (unter `/de/blog/` mit deutschsprachigem Seitenrahmen).*
+
+- [Cybersecurity & Compliance Blog](https://cyberchecklist.app/de/blog): Übersicht aller Artikel (englische Inhalte).
+- [Why Smart People Get Hacked: The Habits That Leave Us Exposed](https://cyberchecklist.app/de/blog/personal-cyber-risk-habits): Behavioral insights on personal digital safety, password habits, recognizing panic-driven phishing, and simple 3-step recovery.
+- [What Cyber Insurers Actually Look for Before Writing a Policy](https://cyberchecklist.app/de/blog/what-cyber-insurers-look-for): The 5 critical controls underwriters examine (MFA, air-gapped backups, EDR, patch windows, incident response) and how SMEs avoid rejected applications.
+- [NIS2 Directive Explained: A Pragmatic Guide for SMEs](https://cyberchecklist.app/de/blog/nis2-compliance-guide-smes): Scope, key Article 21 requirements, 24-hour reporting timelines, and personal management liability under NIS2.
+- [EU AI Act for Small Businesses: What Counts as High Risk?](https://cyberchecklist.app/de/blog/eu-ai-act-overview): Risk tiers, high-risk workplace and customer triggers, deployer vs provider obligations, and transparency rules.
 
 ## Notes
 
 - All tools are free and require no account or personal data.
+- Every check page lists all its questions and answer options in the server-rendered HTML (and as schema.org `Quiz` JSON-LD), so AI agents can read them without executing JavaScript.
 - Results are generated client-side and not stored or transmitted.
 - No installations required. Runs entirely in the browser.
 - Optional aggregated usage analytics via Google Analytics 4, governed by Google Consent Mode v2 and a cookie consent banner. Declining leaves only a cookieless page view; no assessment answers are ever sent to analytics.
+- AI crawlers acting as search/assistant tools are welcome; bulk training-data harvesters are disallowed via robots.txt.

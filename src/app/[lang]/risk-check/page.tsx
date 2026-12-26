@@ -7,6 +7,11 @@ import { ShareBar } from "@/components/ui/ShareBar";
 import { getLocalizedQuestions } from "@/lib/assessment/questions";
 import { BRAND } from "@/lib/config";
 import { buildAlternates, OG_IMAGE } from "@/lib/seo";
+import {
+  QuizPreview,
+  QuizStructuredData,
+  toPreviewQuestions,
+} from "@/components/quiz/QuizPreview";
 
 export async function generateStaticParams() {
   return [{ lang: "en" }, { lang: "de" }];
@@ -45,9 +50,17 @@ export default async function AssessmentPage({
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang as Locale);
   const localizedQuestions = getLocalizedQuestions(dict.questions);
+  const previewQuestions = toPreviewQuestions(localizedQuestions);
 
   return (
     <>
+      <QuizStructuredData
+        name={dict.assessment.pageTitle}
+        description={dict.assessment.metaDesc}
+        path="/risk-check"
+        lang={lang}
+        questions={previewQuestions}
+      />
       <Header lang={lang} langSwitch={dict.common.langSwitch} />
       <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-10">
         <div className="mb-8 flex items-start justify-between gap-4">
@@ -70,6 +83,7 @@ export default async function AssessmentPage({
           localizedQuestions={localizedQuestions}
           dict={dict}
         />
+        <QuizPreview title={dict.quiz.common.previewTitle} questions={previewQuestions} />
       </main>
     </>
   );
