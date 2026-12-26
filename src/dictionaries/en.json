@@ -5,6 +5,15 @@
     "riskHigh": "High Risk",
     "langSwitch": "DE",
     "navCta": "Free Risk Check",
+    "consent": {
+      "title": "Cookie preferences",
+      "body": "We use Google Analytics 4 to see which checks are useful. Until you decide, and if you decline, only a cookieless page view is recorded, so we still know roughly where visitors come from. Accept to allow analytics cookies.",
+      "accept": "Accept all",
+      "decline": "Only necessary",
+      "privacyLink": "Privacy policy",
+      "close": "Close",
+      "preferences": "Cookie preferences"
+    },
     "share": {
       "copyLink": "Copy link",
       "copied": "Copied!",
@@ -726,7 +735,7 @@
       "metaTitle": "Privacy Policy",
       "metaDesc": "How CyberChecklist processes your data — minimal, transparent, and GDPR-compliant.",
       "pageTitle": "Privacy Policy",
-      "lastUpdated": "Last updated: June 2026",
+      "lastUpdated": "Last updated: December 2026",
       "intro": "We process only the minimum data necessary to operate this service. No accounts. No quiz answers stored. All assessment logic runs in your browser.",
       "sections": [
         {
@@ -735,15 +744,15 @@
         },
         {
           "heading": "2. Data We Process",
-          "body": "Server logs (IP address, browser type, access timestamp) retained for up to 30 days for security and stability. Anonymised usage analytics via PostHog to understand how the service is used (pages visited, quiz completions). No quiz answers or personal data from assessments are transmitted or stored."
+          "body": "Server logs (IP address, browser type, access timestamp) retained for up to 30 days for security and stability. Usage analytics via Google Analytics 4 to understand how the service is used (pages visited, check completions). Analytics cookies are set only after you consent; until then, and if you decline, only a cookieless page view is recorded. No quiz answers or personal data from assessments are transmitted or stored."
         },
         {
           "heading": "3. Legal Basis",
-          "body": "Art. 6(1)(f) GDPR — legitimate interest in operating and improving a secure, functional service. You may object to analytics processing at any time (see §5)."
+          "body": "Art. 6(1)(f) GDPR — legitimate interest in operating and improving a secure, functional service, and Art. 6(1)(a) GDPR for the analytics cookies you accept. You may object to or withdraw analytics processing at any time via “Cookie preferences” in the footer (see §5)."
         },
         {
           "heading": "4. Data Transfers",
-          "body": "Usage analytics are processed by PostHog, Inc. Data is stored exclusively within the EU on AWS infrastructure in Frankfurt, Germany. No data is transferred outside the EU."
+          "body": "Usage analytics are provided by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google may transfer data to the United States under the EU-US Data Privacy Framework. Choosing “Only necessary” in the cookie banner prevents analytics cookies entirely."
         },
         {
           "heading": "5. Your Rights",

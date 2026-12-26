@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
-import Script from "next/script";
 import "../globals.css";
 import { BRAND } from "@/lib/config";
 import { OG_IMAGE } from "@/lib/seo";
 import { getDictionary, hasLocale, type Locale } from "./dictionaries";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
-import { PostHogProvider } from "@/components/providers/PostHogProvider";
+import { Analytics } from "@/components/analytics/Analytics";
+import { WebVitals } from "@/components/analytics/WebVitals";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -45,8 +45,6 @@ export async function generateMetadata({
 export const viewport: Viewport = {
   themeColor: "#0B132B",
 };
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -90,26 +88,15 @@ export default async function LangLayout({
   return (
     <html lang={lang} data-scroll-behavior="smooth">
       <body className="min-h-full flex flex-col">
-        <PostHogProvider>
-          <div className="flex-1 flex flex-col">{children}</div>
-          <Footer dict={dict} lang={lang} />
-        </PostHogProvider>
+        <div className="flex-1 flex flex-col">{children}</div>
+        <Footer dict={dict} lang={lang} />
+        <Analytics lang={lang} consent={dict.common.consent} />
+        <WebVitals />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </body>
-      {GA_ID && (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-            strategy="afterInteractive"
-          />
-          <Script id="ga-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
-          </Script>
-        </>
-      )}
     </html>
   );
 }

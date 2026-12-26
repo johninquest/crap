@@ -76,6 +76,16 @@ export interface LegalPageDict {
   archivedSections?: LegalSection[];
 }
 
+export interface ConsentDict {
+  title: string;
+  body: string;
+  accept: string;
+  decline: string;
+  privacyLink: string;
+  close: string;
+  preferences: string;
+}
+
 export interface CheckEntry {
   title: string;
   description: string;
@@ -91,6 +101,7 @@ export interface Dictionary {
     riskHigh: string;
     langSwitch: string;
     navCta: string;
+    consent: ConsentDict;
     share: {
       copyLink: string;
       copied: string;

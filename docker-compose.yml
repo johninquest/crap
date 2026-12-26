@@ -4,9 +4,7 @@ services:
       context: .
       args:
         # Compose reads these from .env automatically — no changes needed to .dockerignore or .gitignore
-        NEXT_PUBLIC_POSTHOG_KEY: ${NEXT_PUBLIC_POSTHOG_KEY}
-        NEXT_PUBLIC_POSTHOG_HOST: ${NEXT_PUBLIC_POSTHOG_HOST}
-        # NEXT_PUBLIC_GA_MEASUREMENT_ID: ${NEXT_PUBLIC_GA_MEASUREMENT_ID}
+        NEXT_PUBLIC_GA_MEASUREMENT_ID: ${NEXT_PUBLIC_GA_MEASUREMENT_ID}
         LEGAL_OPERATOR_NAME: ${LEGAL_OPERATOR_NAME}
         LEGAL_ADDRESS_LINE: ${LEGAL_ADDRESS_LINE}
         LEGAL_POSTAL_CODE_CITY: ${LEGAL_POSTAL_CODE_CITY}

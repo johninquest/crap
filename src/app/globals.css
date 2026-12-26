@@ -31,6 +31,18 @@
   --color-red:             #EF4444;
   --color-red-light:       #FEE2E2;
   --color-red-on:          #991B1B;
+
+  /* Motion */
+  --animate-slide-up: slide-up 300ms ease-out;
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
 }
 
 * {

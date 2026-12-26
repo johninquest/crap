@@ -49,7 +49,7 @@ Fire these two events (already implemented in `src/lib/analytics.ts`):
 trackQuizStarted(quizId)     // when user clicks start
 trackQuizCompleted(quizId)   // when result is calculated and stored
 ```
-Both dispatch to GA4 and PostHog simultaneously.
+Both dispatch to Google Analytics 4 (no-op when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is unset or analytics consent is pending).
 
 ## Route Structure for a New Check
 

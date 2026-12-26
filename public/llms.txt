@@ -41,3 +41,4 @@
 - All tools are free and require no account or personal data.
 - Results are generated client-side and not stored or transmitted.
 - No installations required. Runs entirely in the browser.
+- Optional aggregated usage analytics via Google Analytics 4, governed by Google Consent Mode v2 and a cookie consent banner. Declining leaves only a cookieless page view; no assessment answers are ever sent to analytics.

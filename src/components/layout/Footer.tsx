@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { BRAND } from "@/lib/config";
+import { BRAND, GA_ENABLED } from "@/lib/config";
+import { CookiePreferencesLink } from "@/components/analytics/CookiePreferencesLink";
 import type { Dictionary } from "@/lib/types/dictionary";
 
 interface FooterProps {
-  dict: Pick<Dictionary, "footer">;
+  dict: Pick<Dictionary, "footer" | "common">;
   lang: string;
 }
 
@@ -50,6 +51,14 @@ export function Footer({ dict, lang }: FooterProps) {
           <Link href={`/${lang}/imprint`} className="hover:text-primary transition-colors">
             {footer.legal.imprint}
           </Link>
+          {/* Only offered when analytics is actually enabled, otherwise the
+              control would open a dialog that never renders. */}
+          {GA_ENABLED && (
+            <>
+              <span className="text-border">|</span>
+              <CookiePreferencesLink label={dict.common.consent.preferences} />
+            </>
+          )}
         </nav>
 
         <p className="text-xs">

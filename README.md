@@ -55,6 +55,7 @@ src/
 │       ├── insurance-readiness-check/ # Cyber Insurance Readiness Check
 │       └── sys/                      # System info (version, runtime)
 ├── components/
+│   ├── analytics/                    # Analytics, ConsentBanner, WebVitals, CookiePreferencesLink
 │   ├── blog/                         # PostCard, KeyTakeaways, BlogCTA, Breadcrumbs
 │   ├── assessment/                   # QuestionCard, ProgressBar
 │   ├── quiz/                         # QuizFlow, QuizResultsView (generic engine)
@@ -109,13 +110,13 @@ Risk thresholds: `< 34` → Low · `34–66` → Medium · `≥ 67` → High
 - **Styling**: Tailwind CSS v4
 - **Language**: TypeScript 5 (strict)
 - **i18n**: Static locale routing (`/en/`, `/de/`) via middleware
-- **Analytics**: Google Analytics 4 (optional, via `NEXT_PUBLIC_GA_MEASUREMENT_ID`)
+- **Analytics**: Google Analytics 4 with Google Consent Mode v2 (optional, via `NEXT_PUBLIC_GA_MEASUREMENT_ID`)
 
 ## Environment Variables
 
 | Variable | Required | Description |
 |---|---|---|
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | No | Google Analytics 4 Measurement ID |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | No | Google Analytics 4 Measurement ID. Unset = no analytics, no cookie banner |
 | `LEGAL_OPERATOR_NAME` | Yes (for legal pages) | Legal entity or operator name shown on Imprint and Privacy pages |
 | `LEGAL_ADDRESS_LINE` | Yes (for legal pages) | Street and house number for legal disclosures |
 | `LEGAL_POSTAL_CODE_CITY` | Yes (for legal pages) | Postal code and city line for legal disclosures |
@@ -180,4 +181,9 @@ docker run -d -p 3000:3000 --name cybercl cybercl
 
 - No personal data is collected or transmitted
 - Assessment results are stored in `sessionStorage` only and cleared when the tab closes
-- No cookies set by the application itself
+- No cookies set by the application itself — your consent choice is kept in `localStorage`
+- Google Analytics 4 loads only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set, and follows Google Consent Mode v2:
+  - **Before a choice / after "Only necessary"** — configured with `storage: 'none'`, so a cookieless page view is sent (coarse country only, no cookies written)
+  - **After "Accept all"** — a `consent` update is sent and GA4 cookies are enabled
+  - The choice is remembered and can be changed via **Cookie preferences** in the footer
+- No analytics script is requested at all when the measurement ID is unset

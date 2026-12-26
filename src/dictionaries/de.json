@@ -5,6 +5,15 @@
     "riskHigh": "Hohes Risiko",
     "langSwitch": "EN",
     "navCta": "Kostenloser Risiko-Check",
+    "consent": {
+      "title": "Cookie-Einstellungen",
+      "body": "Wir nutzen Google Analytics 4, um zu sehen, welche Checks nützlich sind. Bis zu Ihrer Entscheidung und bei Ablehnung wird nur ein cookiefreier Seitenaufruf erfasst — so wissen wir grob, woher Besucher kommen. Akzeptieren Sie, um Analytics-Cookies zu erlauben.",
+      "accept": "Alle akzeptieren",
+      "decline": "Nur notwendige",
+      "privacyLink": "Datenschutzerklärung",
+      "close": "Schließen",
+      "preferences": "Cookie-Einstellungen"
+    },
     "share": {
       "copyLink": "Link kopieren",
       "copied": "Kopiert!",
@@ -726,7 +735,7 @@
       "metaTitle": "Datenschutzerklärung",
       "metaDesc": "Wie CyberChecklist Ihre Daten verarbeitet — minimal, transparent und DSGVO-konform.",
       "pageTitle": "Datenschutzerklärung",
-      "lastUpdated": "Stand: Juni 2026",
+      "lastUpdated": "Stand: Dezember 2026",
       "intro": "Wir verarbeiten nur die Daten, die für den Betrieb dieses Dienstes unbedingt erforderlich sind. Keine Konten. Keine gespeicherten Check-Antworten. Alle Auswertungen finden im Browser statt.",
       "sections": [
         {
@@ -735,15 +744,15 @@
         },
         {
           "heading": "2. Verarbeitete Daten",
-          "body": "Serverlogs (IP-Adresse, Browser-Typ, Zugriffszeit) werden bis zu 30 Tage aus Sicherheits- und Stabilitätsgründen gespeichert. Anonymisierte Nutzungsanalysen über PostHog (besuchte Seiten, abgeschlossene Checks). Keine Check-Antworten oder personenbezogenen Daten aus den Assessments werden übertragen oder gespeichert."
+          "body": "Serverlogs (IP-Adresse, Browser-Typ, Zugriffszeit) werden bis zu 30 Tage aus Sicherheits- und Stabilitätsgründen gespeichert. Nutzungsanalysen über Google Analytics 4 (besuchte Seiten, abgeschlossene Checks). Analytics-Cookies werden erst nach Ihrer Einwilligung gesetzt; bis dahin und bei Ablehnung wird lediglich ein cookiefreier Seitenaufruf erfasst. Keine Check-Antworten oder personenbezogenen Daten aus den Assessments werden übertragen oder gespeichert."
         },
         {
           "heading": "3. Rechtsgrundlage",
-          "body": "Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse am Betrieb und der Verbesserung eines sicheren, funktionsfähigen Dienstes. Der Verarbeitung zu Analysezwecken kann jederzeit widersprochen werden (siehe § 5)."
+          "body": "Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse am Betrieb und der Verbesserung eines sicheren, funktionsfähigen Dienstes, zusätzlich Art. 6 Abs. 1 lit. a DSGVO für die von Ihnen akzeptierten Analytics-Cookies. Der Verarbeitung zu Analysezwecken können Sie jederzeit über „Cookie-Einstellungen“ im Seitenfuß widersprechen oder Ihre Einwilligung widerrufen (siehe § 5)."
         },
         {
           "heading": "4. Datenübertragungen",
-          "body": "Nutzungsanalysen werden von PostHog, Inc. verarbeitet. Die Daten werden ausschließlich innerhalb der EU auf AWS-Infrastruktur in Frankfurt am Main gespeichert. Es findet keine Übermittlung in Drittländer statt."
+          "body": "Nutzungsanalysen werden von Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, bereitgestellt. Google kann Daten in die USA auf Grundlage des EU-US Data Privacy Framework übermitteln. Wer im Cookie-Banner „Nur notwendige“ wählt, verhindert Analytics-Cookies vollständig."
         },
         {
           "heading": "5. Ihre Rechte",
